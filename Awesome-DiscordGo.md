@@ -15,7 +15,7 @@ To be on this list your project must
 
 # The List, in no order at all.
 - [Bruxism](https://github.com/iopred/bruxism) - A chat bot for YouTube and Discord
-- [Airhorn Bot](https://github.com/hammerandchisel/airhornbot) -  The only ot for Discord you'll ever need.
+- [Airhorn Bot](https://github.com/hammerandchisel/airhornbot) -  The only bot for Discord you'll ever need.
 - [GoGerard](https://github.com/GoGerard/GoGerard) - A modern bot for Discord
 - [Digo](https://github.com/sethdmoore/digo) - A pluggable bot for your Discord server
 - [Discorder](https://github.com/jonas747/discorder) - An interactive command line discord client
