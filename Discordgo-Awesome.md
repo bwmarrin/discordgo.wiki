@@ -1,5 +1,5 @@
-A curated list of high quality projects using DiscordGo
-===
+*A curated list of high quality projects using DiscordGo*
+
 
 # List Reqirements.
 This will become more demanding over time :)
