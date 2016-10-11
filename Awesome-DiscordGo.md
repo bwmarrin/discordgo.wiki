@@ -25,4 +25,4 @@ To be on this list your project must
 - [Sweetie Bot](https://github.com/blackhole12/sweetiebot) - Sweetie Bot is an administration bot for the /r/mylittlepony Discord chat
 - [Discord-Cleanup-Bot
 ](https://github.com/zymtom/Discord-Cleanup-Bot) - A bot that will automatically remove messages for you, i.e a limited chat history,
-- [A simple discord music bot using the DiscordGo library](https://github.com/sponges/GoMusicBot)
+- [GoMusicBot](https://github.com/sponges/GoMusicBot) - A simple discord music bot using the DiscordGo library
