@@ -1,7 +1,7 @@
 *A curated list of high quality projects using DiscordGo*
 
 
-# List Reqirements.
+# List Requirements.
 This will become more demanding over time :)
 
 To be on this list your project must
