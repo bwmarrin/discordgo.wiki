@@ -21,7 +21,6 @@ To be on this list your project must
 - [Discorder](https://github.com/jonas747/discorder) - An interactive command line discord client
 - [Speakerbot](https://github.com/dustinblackman/speakerbot) - A multiserver music bot for Discord written in Go.
 - [Notibot](https://github.com/dhedegaard/notibot) - Sends messages to a text channel whenever someone is leaving/joining the server or creating/changing/deleting channels
-- [falconbot](https://github.com/CMS-Falcon/falconbot) - A Discord bot written in Go. 
 - [Sweetie Bot](https://github.com/blackhole12/sweetiebot) - Sweetie Bot is an administration bot for the /r/mylittlepony Discord chat
 - [Discord-Cleanup-Bot
 ](https://github.com/zymtom/Discord-Cleanup-Bot) - A bot that will automatically remove messages for you, i.e a limited chat history,
