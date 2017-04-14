@@ -6,8 +6,8 @@ This will become more demanding over time :)
 
 To be on this list your project must
 * Be Discord related.
-* Use Discordgo package.
-* Have a decent readme that documents what your project does and how to use it.
+* Use the DiscordGo package.
+* Have a decent README that documents what your project does and how to use it.
 * Compile without errors :)
 * Actively maintained or developed.
 * Have fairly decent coding standards (use linting tools)
