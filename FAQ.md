@@ -183,7 +183,7 @@ func findUserVoiceState(session *discordgo.Session, userid string) (*discordgo.V
 }
 ```
 
-If you only want to scan a single guild, you can obtain a guild from state using `State.Guild` and scam for the userID in the voice states.
+If you only want to scan a single guild, you can obtain a guild from state using `State.Guild` and scan for the userID in the voice states.
 
 ## Connecting to voice a channel
 ```go
