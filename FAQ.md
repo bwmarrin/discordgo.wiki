@@ -1,11 +1,17 @@
 # Contents
 <!-- TOC -->
 
+- [Contents](#contents)
 - [HTTP 401 Errors](#http-401-errors)
 - [Sending embeds](#sending-embeds)
     - [Creating an embed](#creating-an-embed)
     - [Simplifying Embeds](#simplifying-embeds)
 - [Get the time a snowflake was created](#get-the-time-a-snowflake-was-created)
+- [Playing audio over a voice connection](#playing-audio-over-a-voice-connection)
+    - [Convert audio to opus](#convert-audio-to-opus)
+    - [Finding a user's voice channel](#finding-a-users-voice-channel)
+    - [Connecting to voice a channel](#connecting-to-voice-a-channel)
+    - [Reading and sending opus packets](#reading-and-sending-opus-packets)
 
 <!-- /TOC -->
 
@@ -91,3 +97,41 @@ func CreationTime(ID string) (t time.Time, err error) {
 	return
 }
 ```
+
+
+# Playing audio over a voice connection
+
+## Convert audio to opus
+
+## Finding a user's voice channel
+If you want to find the voice channel a user is currently in, you need to search for their voice state in the State. This example scans over every guild's voice states to find the User's. 
+```go
+func findUserVoiceState(session *discordgo.Session, userid string) (*discordgo.VoiceState, error) {
+	for _, guild := range session.State.Guilds {
+		for _, vs := range guild.VoiceStates {
+			if vs.UserID == userid {
+				return vs, nil
+			}
+		}
+	}
+	return nil, errors.New("Could not find user's voice state")
+}
+```
+
+If you only want to scan a single guild, you can obtain a guild from state using `State.Guild` and scam for the userID in the voice states.
+
+## Connecting to voice a channel
+```go
+func joinUserVoiceChannel(session *discordgo.Session, userID string) (*discordgo.VoiceConnection, error) {
+	// Find a user's current voice channel
+	vs, err := findUserVoiceState(session, userID)
+	if err != nil {
+		return nil, err
+	}
+
+    // Join the user's channel and start unmuted and deafened.
+    return session.ChannelVoiceJoin(vs.GuildID, vs.ChannelID, false, true)
+}
+```
+
+## Reading and sending opus packets
