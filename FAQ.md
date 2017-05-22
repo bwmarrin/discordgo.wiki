@@ -77,7 +77,8 @@ embed := NewEmbed().
     AddField("I am a second field", "I am a value").
     SetImage("https://cdn.discordapp.com/avatars/119249192806776836/cc32c5c3ee602e1fe252f9f595f9010e.jpg?size=2048").
     SetThumbnail("https://cdn.discordapp.com/avatars/119249192806776836/cc32c5c3ee602e1fe252f9f595f9010e.jpg?size=2048").
-    SetColor(0x00ff00).
+    SetColor(0x00ff00).MessageEmbed
+
 
 session.ChannelMessageSendEmbed(embed)
 ```
