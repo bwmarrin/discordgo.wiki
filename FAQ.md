@@ -12,8 +12,8 @@
         - [Reading from youtube](#reading-from-youtube)
     - [Finding a user's voice channel](#finding-a-users-voice-channel)
     - [Connecting to voice a channel](#connecting-to-voice-a-channel)
-    - [Reading and sending opus packets](#reading-and-sending-opus-packets)
-    - [Full Example](#full-example)
+    - [Reading opus](#reading-opus)
+    - [Sending opus](#sending-opus)
 
 <!-- /TOC -->
 
@@ -230,7 +230,7 @@ func joinUserVoiceChannel(session *discordgo.Session, userID string) (*discordgo
 }
 ```
 
-## Reading and sending opus packets
+## Reading opus
 
 ```go
 // Reads an opus packet to send over the vc.OpusSend channel
@@ -257,7 +257,7 @@ func readOpus(source io.Reader) ([]byte, error) {
 }
 ```
 
-## Full Example
+## Sending opus
 
 ```go
 // Connect to a user's voice channel
