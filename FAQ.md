@@ -13,6 +13,7 @@
     - [Finding a user's voice channel](#finding-a-users-voice-channel)
     - [Connecting to voice a channel](#connecting-to-voice-a-channel)
     - [Reading and sending opus packets](#reading-and-sending-opus-packets)
+    - [Full Example](#full-example)
 
 <!-- /TOC -->
 
