@@ -8,6 +8,8 @@
 - [Get the time a snowflake was created](#get-the-time-a-snowflake-was-created)
 - [Playing audio over a voice connection](#playing-audio-over-a-voice-connection)
     - [Convert audio to opus](#convert-audio-to-opus)
+        - [Reading from file](#reading-from-file)
+        - [Reading from youtube](#reading-from-youtube)
     - [Finding a user's voice channel](#finding-a-users-voice-channel)
     - [Connecting to voice a channel](#connecting-to-voice-a-channel)
     - [Reading and sending opus packets](#reading-and-sending-opus-packets)
@@ -101,6 +103,70 @@ func CreationTime(ID string) (t time.Time, err error) {
 # Playing audio over a voice connection
 
 ## Convert audio to opus
+
+Requirements:
+
+1. ffmpeg installed to path
+2. dca-rs in the working directory. (most likely the directory of the executeable)
+
+```go
+// convertToOpus converts the given io.Reader stream to an Opus stream
+// Using ffmpeg and dca-rs
+func convertToOpus(rd io.Reader) (io.Reader, error) {
+
+	// Convert to a format that can be passed to dca-rs
+	ffmpeg := exec.Command("ffmpeg", "-i", "pipe:0", "-f", "s16le", "-ar", "48000", "-ac", "2", "pipe:1")
+	ffmpeg.Stdin = rd
+	ffmpegout, err := ffmpeg.StdoutPipe()
+	if err != nil {
+		return nil, err
+	}
+
+	// Convert to opus
+	dca := exec.Command("./dca-rs", "--raw", "-i", "pipe:0")
+	dca.Stdin = ffmpegout
+	dcaout, err := dca.StdoutPipe()
+	dcabuf := bufio.NewReaderSize(dcaout, 1024)
+	if err != nil {
+		return nil, err
+	}
+
+	// Start ffmpeg
+	err = ffmpeg.Start()
+	if err != nil {
+		return nil, err
+	}
+
+	// Start dca-rs
+	err = dca.Start()
+	if err != nil {
+		return nil, err
+	}
+
+	// Returns a stream of opus data
+	return dcabuf, nil
+}
+```
+
+### Reading from file
+
+```go
+// Open a music file
+f, err := os.Open("music.mp3")
+if err != nil {
+    return
+}
+
+// Create opus stream
+stream, err := convertToOpus(f)
+if err != nil {
+    return
+}
+```
+
+### Reading from youtube
+
+
 
 ## Finding a user's voice channel
 If you want to find the voice channel a user is currently in, you need to search for their voice state in the State. This example scans over every guild's voice states to find the User's. 
