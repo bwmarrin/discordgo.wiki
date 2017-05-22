@@ -1,7 +1,6 @@
 # Contents
 <!-- TOC -->
 
-- [Contents](#contents)
 - [HTTP 401 Errors](#http-401-errors)
 - [Sending embeds](#sending-embeds)
     - [Creating an embed](#creating-an-embed)
