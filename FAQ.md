@@ -200,3 +200,28 @@ func joinUserVoiceChannel(session *discordgo.Session, userID string) (*discordgo
 ```
 
 ## Reading and sending opus packets
+
+```go
+// Reads an opus packet to send over the vc.OpusSend channel
+func readOpus(source io.Reader) ([]byte, error) {
+	var opuslen int16
+	err := binary.Read(source, binary.LittleEndian, &opuslen)
+	if err != nil {
+		if err == io.EOF || err == io.ErrUnexpectedEOF {
+			return nil, err
+		}
+		return nil, errors.New("ERR reading opus header")
+	}
+
+	var opusframe = make([]byte, opuslen)
+	err = binary.Read(source, binary.LittleEndian, &opusframe)
+	if err != nil {
+		if err == io.EOF || err == io.ErrUnexpectedEOF {
+			return nil, err
+		}
+		return nil, errors.New("ERR reading opus frame")
+	}
+
+	return opusframe, nil
+}
+```
