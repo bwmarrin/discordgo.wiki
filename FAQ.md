@@ -165,7 +165,36 @@ if err != nil {
 ```
 
 ### Reading from youtube
+```go
+// youtubePy downloads a URL using the python ytdl
+func youtubePy(url string) (io.Reader, error) {
+	ytdl := exec.Command("youtube-dl", "-f", "bestaudio", "-o", "-", url)
+	ytdlout, err := ytdl.StdoutPipe()
+	if err != nil {
+		return nil, err
+	}
+	err = ytdl.Start()
+	if err != nil {
+		return nil, err
+	}
+	return ytdlout, nil
+}
+```
 
+
+```go
+// Open a youtube stream
+yt, err := youtubePy("https://www.youtube.com/watch?v=oL9RFOzHzKg")
+if err != nil {
+    return
+}
+
+// Create opus stream
+stream, err := convertToOpus(yt)
+if err != nil {
+    return
+}
+```
 
 
 ## Finding a user's voice channel
