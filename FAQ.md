@@ -80,7 +80,7 @@ embed := NewEmbed().
     SetColor(0x00ff00).MessageEmbed
 
 
-session.ChannelMessageSendEmbed(embed)
+session.ChannelMessageSendEmbed(channelid, embed)
 ```
 
 # Get the time a snowflake was created
