@@ -255,3 +255,39 @@ func readOpus(source io.Reader) ([]byte, error) {
 	return opusframe, nil
 }
 ```
+
+
+
+```go
+// Connect to a user's voice channel
+vc, err := joinUserVoiceChannel(sesssion, userid)
+if err != nil {
+    return
+}
+
+// Get youtube stream
+yt, err := youtubePy("https://www.youtube.com/watch?v=0Z8weY8MJxc")
+if err != nil {
+    return
+}
+
+// Create opus stream
+stream, err := convertToOpus(yt)
+if err != nil {
+    return
+}
+
+// Loop until the audio is done playing or a timeout occurs.
+for {
+    opus, err := readOpus(a.source)
+    if err != nil {
+        if err == io.ErrUnexpectedEOF || err == io.EOF {
+            break
+        }
+        fmt.Println("Audio error: ", err)
+    }
+
+    vc.OpusSend <- opus
+}
+
+```
