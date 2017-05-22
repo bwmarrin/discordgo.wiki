@@ -256,7 +256,7 @@ func readOpus(source io.Reader) ([]byte, error) {
 }
 ```
 
-
+## Full Example
 
 ```go
 // Connect to a user's voice channel
