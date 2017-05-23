@@ -278,7 +278,7 @@ if err != nil {
     return
 }
 
-// Loop until the audio is done playing or a timeout occurs.
+// Loop until the audio is done playing.
 for {
     opus, err := readOpus(a.source)
     if err != nil {
