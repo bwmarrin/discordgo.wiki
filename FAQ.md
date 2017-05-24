@@ -128,7 +128,7 @@ session.State.MaxMessageLimit = 100;
 
 
 // Obtain messages from channel
-channel, _ := b.DG.State.Channel(channelID)
+channel, _ := session.State.Channel(channelID)
 for i := 0; i < 100; i++ {
     fmt.Println(channel.Messages[i].Content)
 }
