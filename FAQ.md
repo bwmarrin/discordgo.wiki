@@ -6,7 +6,7 @@
     - [Creating an embed](#creating-an-embed)
     - [Simplifying Embeds](#simplifying-embeds)
 - [Get the time a snowflake was created](#get-the-time-a-snowflake-was-created)
-- [Getting a guild from a message](#getting-a-guild-from-a-message)
+- [Getting the guild from a message](#getting-the-guild-from-a-message)
 - [Getting multiple messages from a channel](#getting-multiple-messages-from-a-channel)
     - [Bot account](#bot-account)
     - [User account](#user-account)
@@ -105,7 +105,7 @@ func CreationTime(ID string) (t time.Time, err error) {
 }
 ```
 
-# Getting a guild from a message
+# Getting the guild from a message
 To get a guild from a message you first need to obtain the guildID from the channel object. then call session.Guild(channel.GuildID).
 
 Getting the channel and guild from the state is optional.
