@@ -6,6 +6,9 @@
     - [Creating an embed](#creating-an-embed)
     - [Simplifying Embeds](#simplifying-embeds)
 - [Get the time a snowflake was created](#get-the-time-a-snowflake-was-created)
+- [Getting multiple messages from a channel](#getting-multiple-messages-from-a-channel)
+    - [Bot account](#bot-account)
+    - [User account](#user-account)
 - [Playing audio over a voice connection](#playing-audio-over-a-voice-connection)
     - [Convert audio to opus](#convert-audio-to-opus)
         - [Reading from file](#reading-from-file)
@@ -98,6 +101,36 @@ func CreationTime(ID string) (t time.Time, err error) {
 	timestamp := (i >> 22) + 1420070400000
 	t = time.Unix(timestamp/1000, 0)
 	return
+}
+```
+
+# Getting multiple messages from a channel
+Only bots have access to the [ChannelMessages](https://godoc.org/github.com/bwmarrin/discordgo#Session.ChannelMessages) function.
+If you are using a user account, you will have to fetch the messages through the state.
+
+## Bot account
+`example:`
+```golang
+// This will fetch a limit of 100 messages from channelID
+// The beforeID, aroundID, and afterID are optional parameters so they can 
+// Be left blank
+messages, _ := session.ChannelMessages(channelID, 100, "", "", "")
+```
+
+## User account 
+To utilize the message caching feature of the state, you have to set `State.MaxMessageLimit` to a value greater than zero.
+
+`example:`
+```golang
+// Create a discordgo session and set the state message tracking limit
+session, _ := discordgo.New("Bot token")
+session.State.MaxMessageLimit = 100;
+
+
+// Obtain messages from channel
+channel, _ := b.DG.State.Channel(channelID)
+for i := 0; i < 100; i++ {
+    fmt.Println(channel.Messages[i].Content)
 }
 ```
 
