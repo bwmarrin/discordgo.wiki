@@ -106,10 +106,9 @@ func CreationTime(ID string) (t time.Time, err error) {
 ```
 
 # Getting the guild from a message
-To get a guild from a message you first need to obtain the guildID from the channel object. then call session.Guild(channel.GuildID).
+To get a guild from a message you first need to obtain the guildID from the channel. then get the guild from the guildID property of the channel.
 
 Getting the channel and guild from the state is optional.
-
 ```golang
 // Attempt to get the channel from the state.
 // If there is an error, fall back to the restapi
