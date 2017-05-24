@@ -6,6 +6,7 @@
     - [Creating an embed](#creating-an-embed)
     - [Simplifying Embeds](#simplifying-embeds)
 - [Get the time a snowflake was created](#get-the-time-a-snowflake-was-created)
+- [Getting a guild from a message](#getting-a-guild-from-a-message)
 - [Getting multiple messages from a channel](#getting-multiple-messages-from-a-channel)
     - [Bot account](#bot-account)
     - [User account](#user-account)
@@ -101,6 +102,33 @@ func CreationTime(ID string) (t time.Time, err error) {
 	timestamp := (i >> 22) + 1420070400000
 	t = time.Unix(timestamp/1000, 0)
 	return
+}
+```
+
+# Getting a guild from a message
+To get a guild from a message you first need to obtain the guildID from the channel object. then call session.Guild(channel.GuildID).
+
+Getting the channel and guild from the state is optional.
+
+```golang
+// Attempt to get the channel from the state.
+// If there is an error, fall back to the restapi
+channel, err := session.State.Channel(msg.ChannelID)
+if err != nil {
+    channel, err = session.Channel(msg.ChannelID)
+    if err != nil {
+        return
+    }
+}
+
+// Attempt to get the guild from the state, 
+// If there is an error, fall back to the restapi.
+guild, err := session.State.Guild(channel.GuildID)
+if err != nil {
+    guild, err = session.Guild(channel.GuildID)
+    if err != nil {
+        return
+    }
 }
 ```
 
