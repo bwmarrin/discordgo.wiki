@@ -7,6 +7,7 @@
     - [Simplifying Embeds](#simplifying-embeds)
 - [Get the time a snowflake was created](#get-the-time-a-snowflake-was-created)
 - [Getting the guild from a message](#getting-the-guild-from-a-message)
+- [Checking if a message is from a private channel](#checking-if-a-message-is-from-a-private-channel)
 - [Getting multiple messages from a channel](#getting-multiple-messages-from-a-channel)
     - [Bot account](#bot-account)
     - [User account](#user-account)
@@ -128,6 +129,27 @@ if err != nil {
     if err != nil {
         return
     }
+}
+```
+
+# Checking if a message is from a private channel
+
+```
+Cléo - Today at 1:02 PM
+Hoo, okay
+Finally managed to do it
+```
+```go
+func isTheChannelTheMessageWasSentInPrivate(s *discordgo.Session, m *discordgo.MessageCreate) {
+    channel, err := s.State.Channel(m.ChannelID)
+    if err != nil {
+        astilog.Fatal(err)
+        return
+    } else if m.Author.ID == s.State.User.ID {
+        return
+    }
+    channelIsPrivate := strconv.FormatBool(channel.IsPrivate)
+    print("Channel ID: " + m.ChannelID + ". Is it private? " + channelIsPrivate + "\n")
 }
 ```
 
@@ -340,7 +362,7 @@ if err != nil {
 
 // Loop until the audio is done playing.
 for {
-    opus, err := readOpus(a.source)
+    opus, err := readOpus(stream)
     if err != nil {
         if err == io.ErrUnexpectedEOF || err == io.EOF {
             break
