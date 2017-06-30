@@ -1,6 +1,7 @@
 # Contents
 <!-- TOC -->
 
+- [Contents](#contents)
 - [HTTP 401 Errors](#http-401-errors)
 - [Sending embeds](#sending-embeds)
     - [Creating an embed](#creating-an-embed)
@@ -19,6 +20,7 @@
     - [Connecting to voice a channel](#connecting-to-voice-a-channel)
     - [Reading opus](#reading-opus)
     - [Sending opus](#sending-opus)
+- [ReactionAdd ratelimit workaround](#reactionadd-ratelimit-workaround)
 
 <!-- /TOC -->
 
@@ -374,3 +376,6 @@ for {
 }
 
 ```
+
+# ReactionAdd ratelimit workaround
+![img](http://i.imgur.com/xMbPAAz.png)
