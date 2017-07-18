@@ -27,3 +27,4 @@ To be on this list your project must
 ](https://github.com/zymtom/Discord-Cleanup-Bot) - A bot that will automatically remove messages for you, i.e a limited chat history,
 - [GoMusicBot](https://github.com/sponges/GoMusicBot) - A simple discord music bot using the DiscordGo library
 - [Discord-archive](https://github.com/arran4/discord-archiver) - Archives discord channels
+- [Matterbridge](https://github.com/42wim/matterbridge) - Bridges chat platforms (including Discord)
