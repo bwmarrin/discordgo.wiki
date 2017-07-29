@@ -376,6 +376,3 @@ for {
 }
 
 ```
-
-# ReactionAdd ratelimit workaround
-![img](http://i.imgur.com/xMbPAAz.png)
