@@ -20,7 +20,6 @@
     - [Connecting to voice a channel](#connecting-to-voice-a-channel)
     - [Reading opus](#reading-opus)
     - [Sending opus](#sending-opus)
-- [ReactionAdd ratelimit workaround](#reactionadd-ratelimit-workaround)
 
 <!-- /TOC -->
 
