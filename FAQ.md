@@ -6,6 +6,7 @@
 - [Sending embeds](#sending-embeds)
     - [Creating an embed](#creating-an-embed)
     - [Simplifying Embeds](#simplifying-embeds)
+    - [Embeds using attachments](#embeds-using-attachments)
 - [Get the time a snowflake was created](#get-the-time-a-snowflake-was-created)
 - [Getting the guild from a message](#getting-the-guild-from-a-message)
 - [Checking if a message is from a private channel](#checking-if-a-message-is-from-a-private-channel)
@@ -88,6 +89,34 @@ embed := NewEmbed().
 
 
 session.ChannelMessageSendEmbed(channelid, embed)
+```
+
+## Embeds using attachments
+
+Attachments can be used to send files along with embed messages.
+
+```golang
+f, err := os.Open(fileName)
+if err != nil {
+    return nil, err
+}
+defer f.Close()
+
+ms := &discordgo.MessageSend{
+    Embed: &discordgo.MessageEmbed{
+        Image: &discordgo.MessageEmbedImage{
+            URL: "attachment://" + fileName,
+        },
+    },
+    Files: []*discordgo.File{
+        &discordgo.File{
+            Name:   fileName,
+            Reader: f,
+        },
+    },
+}
+
+s.ChannelMessageSendComplex(channelID, ms)
 ```
 
 # Get the time a snowflake was created
