@@ -8,5 +8,4 @@ Not much here but I wanted to make a list of other projects that are using the D
 * https://github.com/GoGerard/GoGerard ..easy to adapt, community-driven chatbots for Discord.
 * https://github.com/mammothbane/discord-jukebox A discord voice bot client
 * https://github.com/sethdmoore/digo A pluggable bot for your Discord server, written in Golang
-* https://github.com/sn0w/discord_bot A multipurpose chat- and musicbot
 * https://github.com/Moonlington/FloSelfbot totally not the best selfbot for discord in go 👀
