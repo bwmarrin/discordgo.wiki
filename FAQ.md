@@ -14,9 +14,6 @@
     - [Bot account](#bot-account)
     - [User account](#user-account)
 - [Playing audio over a voice connection](#playing-audio-over-a-voice-connection)
-    - [Convert audio to opus](#convert-audio-to-opus)
-        - [Reading from file](#reading-from-file)
-        - [Reading from youtube](#reading-from-youtube)
     - [Finding a user's voice channel](#finding-a-users-voice-channel)
     - [Connecting to voice a channel](#connecting-to-voice-a-channel)
     - [Reading opus](#reading-opus)
@@ -216,8 +213,6 @@ for i := 0; i < 100; i++ {
 
 # Playing audio over a voice connection
 
-[Follow the instructions here.](https://github.com/jonas747/dca)
-
 ## Finding a user's voice channel
 If you want to find the voice channel a user is currently in, you need to search for their voice state in the State. This example scans over every guild's voice states to find the User's. 
 ```go
@@ -278,36 +273,4 @@ func readOpus(source io.Reader) ([]byte, error) {
 
 ## Sending opus
 
-```go
-// Connect to a user's voice channel
-vc, err := joinUserVoiceChannel(sesssion, userid)
-if err != nil {
-    return
-}
-
-// Get youtube stream
-yt, err := youtubePy("https://www.youtube.com/watch?v=0Z8weY8MJxc")
-if err != nil {
-    return
-}
-
-// Create opus stream
-stream, err := convertToOpus(yt)
-if err != nil {
-    return
-}
-
-// Loop until the audio is done playing.
-for {
-    opus, err := readOpus(stream)
-    if err != nil {
-        if err == io.ErrUnexpectedEOF || err == io.EOF {
-            break
-        }
-        fmt.Println("Audio error: ", err)
-    }
-
-    vc.OpusSend <- opus
-}
-
-```
+[Follow the instructions here.](https://github.com/jonas747/dca)
