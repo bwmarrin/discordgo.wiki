@@ -61,7 +61,7 @@ embed := &discordgo.MessageEmbed{
     Thumbnail: &discordgo.MessageEmbedThumbnail{
         URL: "https://cdn.discordapp.com/avatars/119249192806776836/cc32c5c3ee602e1fe252f9f595f9010e.jpg?size=2048",
     },
-    Timestamp: time.Now().String(),
+    Timestamp: time.Now().Format(time.RFC3339), // Discord wants ISO8601; RFC3339 is an extension of ISO8601 and should be completely compatible.
     Title:     "I am an Embed",
 }
 
