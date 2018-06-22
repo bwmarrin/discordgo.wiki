@@ -7,6 +7,8 @@
     - [Creating an embed](#creating-an-embed)
     - [Simplifying Embeds](#simplifying-embeds)
     - [Embeds using attachments](#embeds-using-attachments)
+- [Permissions and Roles](#permissions-and-roles)
+    - [Determining if a role has a permission](#determining-if-a-role-has-a-permission)
 - [Get the time a snowflake was created](#get-the-time-a-snowflake-was-created)
 - [Getting the guild from a message](#getting-the-guild-from-a-message)
 - [Checking if a message is from a private channel](#checking-if-a-message-is-from-a-private-channel)
@@ -114,6 +116,48 @@ ms := &discordgo.MessageSend{
 }
 
 s.ChannelMessageSendComplex(channelID, ms)
+```
+
+# Permissions and Roles
+## Determining if a role has a permission
+Discord permissions are stored as an integer. To extract the permission from the role you need to use the bitwise AND (&) operator and see if the result is not zero.
+
+If you are checking permissions specific to channels, make sure to remember the channel PermissionOverides which can either allow or deny a permission to a role.
+
+```go
+// MemberHasPermission checks if a member has the given permission
+// for example, If you would like to check if user has the administrator
+// permission you would use
+// --- MemberHasPermission(s, guildID, userID, discordgo.PermissionAdministrator)
+// If you want to check for multiple permissions you would use the bitwise OR
+// operator to pack more bits in. (e.g): PermissionAdministrator|PermissionAddReactions
+// =================================================================================
+//     s          :  discordgo session
+//     guildID    :  guildID of the member you wish to check the roles of
+//     userID     :  userID of the member you wish to retrieve
+//     permission :  the permission you wish to check for
+func MemberHasPermission(s *discordgo.Session, guildID string, userID string, permission int) (bool, error) {
+	member, err := s.State.Member(guildID, userID)
+	if err != nil {
+		if member, err = s.GuildMember(guildID, userID); err != nil {
+			return false, err
+		}
+	}
+
+    // Iterate through the role IDs stored in member.Roles
+    // to check permissions
+	for _, roleID := range member.Roles {
+		role, err := s.State.Role(guildID, roleID)
+		if err != nil {
+			return false, err
+		}
+		if role.Permissions&permission != 0 {
+			return true, nil
+		}
+	}
+
+	return false, nil
+}
 ```
 
 # Get the time a snowflake was created
