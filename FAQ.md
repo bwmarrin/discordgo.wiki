@@ -1,136 +1,18 @@
-# Contents
-<!-- TOC -->
+package main
 
-- [Contents](#contents)
-- [HTTP 401 Errors](#http-401-errors)
-- [Sending embeds](#sending-embeds)
-    - [Creating an embed](#creating-an-embed)
-    - [Simplifying Embeds](#simplifying-embeds)
-    - [Embeds using attachments](#embeds-using-attachments)
-- [Permissions and Roles](#permissions-and-roles)
-    - [Determining if a role has a permission](#determining-if-a-role-has-a-permission)
-- [Get the time a snowflake was created](#get-the-time-a-snowflake-was-created)
-- [Getting the guild from a message](#getting-the-guild-from-a-message)
-- [Checking if a message is from a private channel](#checking-if-a-message-is-from-a-private-channel)
-- [Getting multiple messages from a channel](#getting-multiple-messages-from-a-channel)
-    - [Bot account](#bot-account)
-    - [User account](#user-account)
-- [Playing audio over a voice connection](#playing-audio-over-a-voice-connection)
-    - [Finding a user's voice channel](#finding-a-users-voice-channel)
-    - [Connecting to voice a channel](#connecting-to-voice-a-channel)
-    - [Reading opus](#reading-opus)
-    - [Sending opus](#sending-opus)
+import (
+	"log"
 
-<!-- /TOC -->
+	"github.com/bwmarrin/discordgo"
+)
 
-# HTTP 401 Errors
-
-``HTTP 401 Unauthorized, {"code": 0, "message": "401: Unauthorized"}``
-
-You may be getting a 401 error if you forgot to prefix your token with `Bot `. Discord requires that you do so to authenticate with a bot user.
-
-example:
-``` go 
-discordgo.New(`Bot 123456789012345627`)
-```
-
-
-# Sending embeds
-Embeds are sent through the [ChannelMessageSendEmbed](https://godoc.org/github.com/bwmarrin/discordgo#Session.ChannelMessageSendEmbed) method.
-To do so, you will need to create an embed.
-
-## Creating an embed
-```golang
-embed := &discordgo.MessageEmbed{
-    Author:      &discordgo.MessageEmbedAuthor{},
-    Color:       0x00ff00, // Green
-    Description: "This is a discordgo embed",
-    Fields: []*discordgo.MessageEmbedField{
-        &discordgo.MessageEmbedField{
-            Name:   "I am a field",
-            Value:  "I am a value",
-            Inline: true,
-        },
-        &discordgo.MessageEmbedField{
-            Name:   "I am a second field",
-            Value:  "I am a value",
-            Inline: true,
-        },
-    },
-    Image: &discordgo.MessageEmbedImage{
-        URL: "https://cdn.discordapp.com/avatars/119249192806776836/cc32c5c3ee602e1fe252f9f595f9010e.jpg?size=2048",
-    },
-    Thumbnail: &discordgo.MessageEmbedThumbnail{
-        URL: "https://cdn.discordapp.com/avatars/119249192806776836/cc32c5c3ee602e1fe252f9f595f9010e.jpg?size=2048",
-    },
-    Timestamp: time.Now().Format(time.RFC3339), // Discord wants ISO8601; RFC3339 is an extension of ISO8601 and should be completely compatible.
-    Title:     "I am an Embed",
-}
-
-session.ChannelMessageSendEmbed(channelid, embed)
-```
-
-## Simplifying Embeds
-Because creating an embed is a lot of typing, you could simplify it by creating a struct that anonymously embeds the *discordgo.MessageEmbed and use that to create helper functions.
-
-[Here is an example, which copies discord.js's helper functions for embeds](https://gist.github.com/Necroforger/8b0b70b1a69fa7828b8ad6387ebb3835).
-Using this, the previous method of creating an embed would become
-
-```golang
-embed := NewEmbed().
-    SetTitle("I am an embed").
-    SetDescription("This is a discordgo embed").
-    AddField("I am a field", "I am a value").
-    AddField("I am a second field", "I am a value").
-    SetImage("https://cdn.discordapp.com/avatars/119249192806776836/cc32c5c3ee602e1fe252f9f595f9010e.jpg?size=2048").
-    SetThumbnail("https://cdn.discordapp.com/avatars/119249192806776836/cc32c5c3ee602e1fe252f9f595f9010e.jpg?size=2048").
-    SetColor(0x00ff00).MessageEmbed
-
-
-session.ChannelMessageSendEmbed(channelid, embed)
-```
-
-## Embeds using attachments
-
-Attachments can be used to send files along with embed messages.
-
-```golang
-f, err := os.Open(fileName)
-if err != nil {
-    return nil, err
-}
-defer f.Close()
-
-ms := &discordgo.MessageSend{
-    Embed: &discordgo.MessageEmbed{
-        Image: &discordgo.MessageEmbedImage{
-            URL: "attachment://" + fileName,
-        },
-    },
-    Files: []*discordgo.File{
-        &discordgo.File{
-            Name:   fileName,
-            Reader: f,
-        },
-    },
-}
-
-s.ChannelMessageSendComplex(channelID, ms)
-```
-
-# Permissions and Roles
-## Determining if a role has a permission
-Discord permissions are stored as an integer. To extract the permission from the role you need to use the bitwise AND (&) operator and see if the result is not zero.
-
-If you are checking permissions specific to channels, make sure to remember the channel PermissionOverides which can either allow or deny a permission to a role.
-
-```go
 // MemberHasPermission checks if a member has the given permission
 // for example, If you would like to check if user has the administrator
 // permission you would use
-// --- MemberHasPermission(s, guildID, userID, discordgo.PermissionAdministrator)
+//     MemberHasPermission(s, guildID, userID, discordgo.PermissionAdministrator)
 // If you want to check for multiple permissions you would use the bitwise OR
-// operator to pack more bits in. (e.g): PermissionAdministrator|PermissionAddReactions
+// operator to pack more bits in like
+//     MemberHadPermission(s, guildID, userID, discordgo.PermissionAddReactions)
 // =================================================================================
 //     s          :  discordgo session
 //     guildID    :  guildID of the member you wish to check the roles of
@@ -144,8 +26,17 @@ func MemberHasPermission(s *discordgo.Session, guildID string, userID string, pe
 		}
 	}
 
-    // Iterate through the role IDs stored in member.Roles
-    // to check permissions
+	channels, err := s.GuildChannels(guildID)
+	if err != nil {
+		panic(err)
+	}
+	for _, v := range channels {
+		log.Println(v.Name)
+		if v.Name == "dock" {
+			s.ChannelMessageSend(v.ID, member.User.Mention())
+		}
+	}
+
 	for _, roleID := range member.Roles {
 		role, err := s.State.Role(guildID, roleID)
 		if err != nil {
@@ -158,155 +49,28 @@ func MemberHasPermission(s *discordgo.Session, guildID string, userID string, pe
 
 	return false, nil
 }
-```
 
-# Get the time a snowflake was created
-A snowflake is what discord uses for its ID system, (e.g) `user.ID`, `channel.ID`, `guild.ID`.
+// GuildFromMessage returns a discordgo guild from a message
+func GuildFromMessage(s *discordgo.Session, message *discordgo.MessageCreate) {
+	s.Guild(message.GuildID)
+}
 
-```golang
-// CreationTime returns the creation time of a Snowflake ID relative to the creation of Discord.
-// Taken from https://github.com/Moonlington/FloSelfbot/blob/master/commands/commandutils.go#L117
-func CreationTime(ID string) (t time.Time, err error) {
-	i, err := strconv.ParseInt(ID, 10, 64)
+func main() {
+	s, err := discordgo.New("Bot MzAwMDAwMDEwOTUzODE4MTEy.Dg7qGA.osP-zATdlyoIeg1HIS6jF1YcGHE")
 	if err != nil {
-		return
+		log.Fatal(err)
 	}
-	timestamp := (i >> 22) + 1420070400000
-	t = time.Unix(timestamp/1000, 0)
-	return
-}
-```
 
-# Getting the guild from a message
-To get a guild from a message you first need to obtain the guildID from the channel. then get the guild from the guildID property of the channel.
+	log.Println("Connected")
 
-Getting the channel and guild from the state is optional.
-
-NOTE: the old method of getting a guild from a message required first getting the channel to get the GuildID and then retrieving the guild from there. Now that the guildID is stored in the message struct, as well as many others, this is no longer needed.
-```golang
-// Attempt to get the guild from the state, 
-// If there is an error, fall back to the restapi.
-guild, err := session.State.Guild(message.GuildID)
-if err != nil {
-    guild, err = session.Guild(message.GuildID)
-    if err != nil {
-        return
-    }
-}
-```
-
-# Checking if a message is from a private channel
-
-```
-Cléo - Today at 1:02 PM
-Hoo, okay
-Finally managed to do it
-```
-```go
-func isTheChannelTheMessageWasSentInPrivate(s *discordgo.Session, m *discordgo.MessageCreate) {
-    channel, err := s.State.Channel(m.ChannelID)
-    if err != nil {
-        astilog.Fatal(err)
-        return
-    } else if m.Author.ID == s.State.User.ID {
-        return
-    }
-    channelIsPrivate := strconv.FormatBool(channel.IsPrivate)
-    print("Channel ID: " + m.ChannelID + ". Is it private? " + channelIsPrivate + "\n")
-}
-```
-
-# Getting multiple messages from a channel
-Only bots have access to the [ChannelMessages](https://godoc.org/github.com/bwmarrin/discordgo#Session.ChannelMessages) function.
-If you are using a user account, you will have to fetch the messages through the state.
-
-## Bot account
-`example:`
-```golang
-// This will fetch a limit of 100 messages from channelID
-// The beforeID, aroundID, and afterID are optional parameters so they can 
-// Be left blank
-messages, _ := session.ChannelMessages(channelID, 100, "", "", "")
-```
-
-## User account 
-To utilize the message caching feature of the state, you have to set `State.MaxMessageLimit` to a value greater than zero.
-
-`example:`
-```golang
-// Create a discordgo session and set the state message tracking limit
-session, _ := discordgo.New("Bot token")
-session.State.MaxMessageLimit = 100;
-
-
-// Obtain messages from channel
-channel, _ := session.State.Channel(channelID)
-for i := 0; i < 100; i++ {
-    fmt.Println(channel.Messages[i].Content)
-}
-```
-
-
-# Playing audio over a voice connection
-
-## Finding a user's voice channel
-If you want to find the voice channel a user is currently in, you need to search for their voice state in the State. This example scans over every guild's voice states to find the User's. 
-```go
-func findUserVoiceState(session *discordgo.Session, userid string) (*discordgo.VoiceState, error) {
-	for _, guild := range session.State.Guilds {
-		for _, vs := range guild.VoiceStates {
-			if vs.UserID == userid {
-				return vs, nil
-			}
-		}
-	}
-	return nil, errors.New("Could not find user's voice state")
-}
-```
-
-If you only want to scan a single guild, you can obtain a guild from state using `State.Guild` and scan for the userID in the voice states.
-
-## Connecting to voice a channel
-```go
-func joinUserVoiceChannel(session *discordgo.Session, userID string) (*discordgo.VoiceConnection, error) {
-	// Find a user's current voice channel
-	vs, err := findUserVoiceState(session, userID)
+	err = s.Open()
 	if err != nil {
-		return nil, err
+		log.Fatal(err)
 	}
 
-    // Join the user's channel and start unmuted and deafened.
-    return session.ChannelVoiceJoin(vs.GuildID, vs.ChannelID, false, true)
-}
-```
-
-## Reading opus
-
-```go
-// Reads an opus packet to send over the vc.OpusSend channel
-func readOpus(source io.Reader) ([]byte, error) {
-	var opuslen int16
-	err := binary.Read(source, binary.LittleEndian, &opuslen)
+	b, err := MemberHasPermission(s, "221341345539686400", "119249192806776836", discordgo.PermissionAdministrator)
 	if err != nil {
-		if err == io.EOF || err == io.ErrUnexpectedEOF {
-			return nil, err
-		}
-		return nil, errors.New("ERR reading opus header")
+		log.Fatal(err)
 	}
-
-	var opusframe = make([]byte, opuslen)
-	err = binary.Read(source, binary.LittleEndian, &opusframe)
-	if err != nil {
-		if err == io.EOF || err == io.ErrUnexpectedEOF {
-			return nil, err
-		}
-		return nil, errors.New("ERR reading opus frame")
-	}
-
-	return opusframe, nil
+	log.Printf("Has administrator permission: %t\n", b)
 }
-```
-
-## Sending opus
-
-[Follow the instructions here.](https://github.com/jonas747/dca)
