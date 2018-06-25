@@ -1,29 +1,29 @@
-# 1. Contents
+# Contents
 <!-- TOC -->
 
-- [1. Contents](#1-contents)
-- [2. HTTP 401 Errors](#2-http-401-errors)
-- [3. Sending embeds](#3-sending-embeds)
-    - [3.1. Creating an embed](#31-creating-an-embed)
-    - [3.2. Simplifying Embeds](#32-simplifying-embeds)
-    - [3.3. Embeds using attachments](#33-embeds-using-attachments)
-- [4. Permissions and Roles](#4-permissions-and-roles)
-    - [4.1. Determining if a role has a permission](#41-determining-if-a-role-has-a-permission)
-- [5. Get the time a snowflake was created](#5-get-the-time-a-snowflake-was-created)
-- [6. Getting the guild from a message](#6-getting-the-guild-from-a-message)
-- [7. Checking if a message is a direct message (DM)](#7-checking-if-a-message-is-a-direct-message-dm)
-- [8. Getting multiple messages from a channel](#8-getting-multiple-messages-from-a-channel)
-    - [8.1. Bot account](#81-bot-account)
-    - [8.2. User account](#82-user-account)
-- [9. Playing audio over a voice connection](#9-playing-audio-over-a-voice-connection)
-    - [9.1. Finding a user's voice channel](#91-finding-a-users-voice-channel)
-    - [9.2. Connecting to voice a channel](#92-connecting-to-voice-a-channel)
-    - [9.3. Reading opus](#93-reading-opus)
-    - [9.4. Sending opus](#94-sending-opus)
+- [Contents](#contents)
+- [HTTP 401 Errors](#http-401-errors)
+- [Sending embeds](#sending-embeds)
+    - [Creating an embed](#creating-an-embed)
+    - [Simplifying Embeds](#simplifying-embeds)
+    - [Embeds using attachments](#embeds-using-attachments)
+- [Permissions and Roles](#permissions-and-roles)
+    - [Determining if a role has a permission](#determining-if-a-role-has-a-permission)
+- [Get the time a snowflake was created](#get-the-time-a-snowflake-was-created)
+- [Getting the guild from a message](#getting-the-guild-from-a-message)
+- [Checking if a message is a direct message (DM)](#checking-if-a-message-is-a-direct-message-dm)
+- [Getting multiple messages from a channel](#getting-multiple-messages-from-a-channel)
+    - [Bot account](#bot-account)
+    - [User account](#user-account)
+- [Playing audio over a voice connection](#playing-audio-over-a-voice-connection)
+    - [Finding a user's voice channel](#finding-a-users-voice-channel)
+    - [Connecting to voice a channel](#connecting-to-voice-a-channel)
+    - [Reading opus](#reading-opus)
+    - [Sending opus](#sending-opus)
 
 <!-- /TOC -->
 
-# 2. HTTP 401 Errors
+# HTTP 401 Errors
 
 ``HTTP 401 Unauthorized, {"code": 0, "message": "401: Unauthorized"}``
 
@@ -35,11 +35,11 @@ discordgo.New(`Bot 123456789012345627`)
 ```
 
 
-# 3. Sending embeds
+# Sending embeds
 Embeds are sent through the [ChannelMessageSendEmbed](https://godoc.org/github.com/bwmarrin/discordgo#Session.ChannelMessageSendEmbed) method.
 To do so, you will need to create an embed.
 
-## 3.1. Creating an embed
+## Creating an embed
 ```golang
 embed := &discordgo.MessageEmbed{
     Author:      &discordgo.MessageEmbedAuthor{},
@@ -70,7 +70,7 @@ embed := &discordgo.MessageEmbed{
 session.ChannelMessageSendEmbed(channelid, embed)
 ```
 
-## 3.2. Simplifying Embeds
+## Simplifying Embeds
 Because creating an embed is a lot of typing, you could simplify it by creating a struct that anonymously embeds the *discordgo.MessageEmbed and use that to create helper functions.
 
 [Here is an example, which copies discord.js's helper functions for embeds](https://gist.github.com/Necroforger/8b0b70b1a69fa7828b8ad6387ebb3835).
@@ -90,7 +90,7 @@ embed := NewEmbed().
 session.ChannelMessageSendEmbed(channelid, embed)
 ```
 
-## 3.3. Embeds using attachments
+## Embeds using attachments
 
 Attachments can be used to send files along with embed messages.
 
@@ -118,8 +118,8 @@ ms := &discordgo.MessageSend{
 s.ChannelMessageSendComplex(channelID, ms)
 ```
 
-# 4. Permissions and Roles
-## 4.1. Determining if a role has a permission
+# Permissions and Roles
+## Determining if a role has a permission
 Discord permissions are stored as an integer. To extract the permission from the role you need to use the bitwise AND (&) operator and see if the result is not zero.
 
 If you are checking permissions specific to channels, make sure to remember the channel PermissionOverides which can either allow or deny a permission to a role.
@@ -160,7 +160,7 @@ func MemberHasPermission(s *discordgo.Session, guildID string, userID string, pe
 }
 ```
 
-# 5. Get the time a snowflake was created
+# Get the time a snowflake was created
 A snowflake is what discord uses for its ID system, (e.g) `user.ID`, `channel.ID`, `guild.ID`.
 
 ```golang
@@ -177,7 +177,7 @@ func CreationTime(ID string) (t time.Time, err error) {
 }
 ```
 
-# 6. Getting the guild from a message
+# Getting the guild from a message
 To get a guild from a message you first need to obtain the guildID from the channel. then get the guild from the guildID property of the channel.
 
 Getting the channel and guild from the state is optional.
@@ -195,7 +195,7 @@ if err != nil {
 }
 ```
 
-# 7. Checking if a message is a direct message (DM)
+# Checking if a message is a direct message (DM)
 
 ```go
 func IsPrivate(s *discordgo.Session, m *discordgo.MessageCreate) bool {
@@ -203,11 +203,11 @@ func IsPrivate(s *discordgo.Session, m *discordgo.MessageCreate) bool {
 }
 ```
 
-# 8. Getting multiple messages from a channel
+# Getting multiple messages from a channel
 Only bots have access to the [ChannelMessages](https://godoc.org/github.com/bwmarrin/discordgo#Session.ChannelMessages) function.
 If you are using a user account, you will have to fetch the messages through the state.
 
-## 8.1. Bot account
+## Bot account
 `example:`
 ```golang
 // This will fetch a limit of 100 messages from channelID
@@ -216,7 +216,7 @@ If you are using a user account, you will have to fetch the messages through the
 messages, _ := session.ChannelMessages(channelID, 100, "", "", "")
 ```
 
-## 8.2. User account 
+## User account 
 To utilize the message caching feature of the state, you have to set `State.MaxMessageLimit` to a value greater than zero.
 
 `example:`
@@ -234,9 +234,9 @@ for i := 0; i < 100; i++ {
 ```
 
 
-# 9. Playing audio over a voice connection
+# Playing audio over a voice connection
 
-## 9.1. Finding a user's voice channel
+## Finding a user's voice channel
 If you want to find the voice channel a user is currently in, you need to search for their voice state in the State. This example scans over every guild's voice states to find the User's. 
 ```go
 func findUserVoiceState(session *discordgo.Session, userid string) (*discordgo.VoiceState, error) {
@@ -253,7 +253,7 @@ func findUserVoiceState(session *discordgo.Session, userid string) (*discordgo.V
 
 If you only want to scan a single guild, you can obtain a guild from state using `State.Guild` and scan for the userID in the voice states.
 
-## 9.2. Connecting to voice a channel
+## Connecting to voice a channel
 ```go
 func joinUserVoiceChannel(session *discordgo.Session, userID string) (*discordgo.VoiceConnection, error) {
 	// Find a user's current voice channel
@@ -267,7 +267,7 @@ func joinUserVoiceChannel(session *discordgo.Session, userID string) (*discordgo
 }
 ```
 
-## 9.3. Reading opus
+## Reading opus
 
 ```go
 // Reads an opus packet to send over the vc.OpusSend channel
@@ -294,6 +294,6 @@ func readOpus(source io.Reader) ([]byte, error) {
 }
 ```
 
-## 9.4. Sending opus
+## Sending opus
 
 [Follow the instructions here.](https://github.com/jonas747/dca)
