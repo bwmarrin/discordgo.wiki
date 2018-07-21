@@ -31,6 +31,7 @@ To be on this list your project must
 - [2Bot](https://github.com/Strum355/2Bot-Discord-Bot) - A Discord bot with unique ~~meme~~ image storing functionality, with a complementary selfbot, [2Bot2Go](https://github.com/Strum355/2Bot2Go)
 - -WIP- [Airhorn Bot Revived](https://github.com/jbmagination/airhornrevived) - The only bot for Discord you'll ever need, revived
 - [Clinet](https://github.com/JoshuaDoes/clinet-discord) - A bot intended for conversation and fact-based queries
+- [discord-generalized-sound-bot](https://github.com/lon9/discord-generalized-sound-bot) - Generalized sound bot on Discord
 
 # Libraries
 - [ dgwidgets ](https://github.com/Necroforger/dgwidgets) Create widgets like paginators using embeds and reactions
