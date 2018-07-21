@@ -35,3 +35,4 @@ To be on this list your project must
 
 # Libraries
 - [ dgwidgets ](https://github.com/Necroforger/dgwidgets) Create widgets like paginators using embeds and reactions
+- [ dgrouter ](https://github.com/Necroforger/dgrouter) Command router for discordgo
