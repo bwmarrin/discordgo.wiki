@@ -122,7 +122,7 @@ s.ChannelMessageSendComplex(channelID, ms)
 ## Determining if a role has a permission
 Discord permissions are stored as an integer. To extract the permission from the role you need to use the bitwise AND (&) operator and see if the result is not zero.
 
-If you are checking permissions specific to channels, make sure to remember the channel PermissionOverides which can either allow or deny a permission to a role.
+If you are checking permissions specific to channels, make sure to remember the channel PermissionOverides which can either allow or deny a permission to a role, this is done for you with [UserChannelPermissions](https://godoc.org/github.com/bwmarrin/discordgo#State.UserChannelPermissions)
 
 ```go
 // MemberHasPermission checks if a member has the given permission
