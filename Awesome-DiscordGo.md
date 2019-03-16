@@ -16,7 +16,6 @@ To be on this list your project must
 # The List, in no order at all.
 - [Ephemeral Roles](https://github.com/ewohltman/ephemeral-roles) - A Discord bot for managing ephemeral roles based upon member voice channel presence
 - [Bruxism](https://github.com/iopred/bruxism) - A chat bot for YouTube and Discord
-- [FloSelfbot](https://github.com/Moonlington/FloSelfbot) - Floretta's selfbot anyone can use
 - [Airhorn Bot](https://github.com/hammerandchisel/airhornbot) -  The only bot for Discord you'll ever need
 - [GoGerard](https://github.com/GoGerard/GoGerard) - A modern bot for Discord
 - [Digo](https://github.com/sethdmoore/digo) - A pluggable bot for your Discord server
