@@ -11,6 +11,7 @@
     - [Determining if a role has a permission](#determining-if-a-role-has-a-permission)
 - [Get the time a snowflake was created](#get-the-time-a-snowflake-was-created)
 - [Getting the guild from a message](#getting-the-guild-from-a-message)
+- [Important note about guild members](#important-note-about-guild-members)
 - [Checking if a message is a direct message (DM)](#checking-if-a-message-is-a-direct-message-dm)
 - [Getting multiple messages from a channel](#getting-multiple-messages-from-a-channel)
     - [Bot account](#bot-account)
@@ -194,6 +195,9 @@ if err != nil {
     }
 }
 ```
+
+# Important note about guild members
+I want to let you know that the `Session.GuildMember()` function does not fill in the `GuildID` field of the `Member` struct. `Session.State.Member()` does fill it. Because I know some people who did have some issues with that fact, I decided to create a little FAQ entry.
 
 # Checking if a message is a direct message (DM)
 
