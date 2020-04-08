@@ -1,0 +1,9 @@
+# Discord Bots wrote with DiscordGo library.
+
+* If you have a bot that uses this library, you can get it listed here.  
+* If there's a bot listed here that's dead or no longer using DiscordGo, please let us know.
+
+
+| Bot Name      | Guilds        | Website       | Invite        | Other         |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| dgo           | ~160          | dgobot.com    |               |               |
