@@ -7,7 +7,7 @@ This list is for code or programs related to DiscordGo, such as:
 * Bot Frameworks to build bots from
 * Other similar things :)
 
-If you're the owner of an awesome DiscordGo based Bot please add it to the Bot List page instead.
+If you're the owner of an awesome DiscordGo based Bot please add it to the [DiscordGo Bots](https://github.com/bwmarrin/discordgo/wiki/DiscordGo-Bots) page instead.
 
 If you notice something on this list that's dead or no longer meets the below list, please remove it.
 
