@@ -1,7 +1,10 @@
 # Discord Bots wrote with DiscordGo library.
 
 * If you have a bot that uses this library, you can get it listed here.  
+* This is for bots you run and others can invite to their server.
 * If there's a bot listed here that's dead or no longer using DiscordGo, please let us know.
+
+If you wrote a handy tool, some awesome re-usable code, or other DiscordGo related thing that isn't a bot you host, then add it to the [Awesome DiscordGo](https://github.com/bwmarrin/discordgo/wiki/Awesome-DiscordGo) page instead.
 
 
 | Bot Name      | Bot Owner      |~Servers| Website/Invite | Description   |
