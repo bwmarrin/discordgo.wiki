@@ -4,6 +4,6 @@
 * If there's a bot listed here that's dead or no longer using DiscordGo, please let us know.
 
 
-| Bot Name      | Guilds        | Website       | Invite        | Other         |
+| Bot Name      | Guilds        | Website       | Invite        | Description   |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| dgo           | ~160          | dgobot.com    |               |               |
+| dgo           | ~160          | dgobot.com    |               |  DiscordGo Test Bot|
