@@ -8,4 +8,4 @@
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | dgo           | 160          | dgobot.com    |               |  DiscordGo Test Bot|
 | PatchBot      |               | https://patchbot.io/ | | Subscribe to game updates and patch notes... delivered right to your Discord server!|
-| Simple Poll | ~100 | https://simplepoll.rho.sh/ | | |
+| Simple Poll | 100k | https://simplepoll.rho.sh/ | | |
