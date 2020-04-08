@@ -1,8 +1,15 @@
 *A curated list of high quality projects/packages using DiscordGo*
 
-This is mainly for packages, tools, and bot frameworks that interface with or use DiscordGo to help developers using DiscordGo built bots or other related programs.  
+This list is for code or programs related to DiscordGo, such as:
+* Go Packages/Modules
+* Tools (Command-line or GUI)
+* Code for Bots that you can use
+* Bot Frameworks to build bots from
+* Other similar things :)
 
-If you're the owner of an awesome DiscordGo based Bot please add it to the Bot List page 
+If you're the owner of an awesome DiscordGo based Bot please add it to the Bot List page instead.
+
+If you notice something on this list that's dead or no longer meets the below list, please remove it.
 
 To be on this list your project must
 * Be Discord related.
@@ -17,3 +24,9 @@ To be on this list your project must
 - [dgrouter](https://github.com/Necroforger/dgrouter) Command router for discordgo
 - [Bruxism](https://github.com/iopred/bruxism) - A chat bot framework for YouTube and Discord
 - [Discorder](https://github.com/jonas747/discorder) - An interactive command line discord client
+- [Discord Checkers](https://github.com/jmsheff/discord-checkers) - A discord bot that allows you to play checkers against another user natively through discord messages.
+- [GoMusicBot](https://github.com/sponges/GoMusicBot) - A simple discord music bot using the DiscordGo library
+- [Matterbridge](https://github.com/42wim/matterbridge) - Bridges chat platforms (including Discord)
+- [2Bot](https://github.com/Strum355/2Bot-Discord-Bot) - A Discord bot with unique ~~meme~~ image storing functionality, with a complementary selfbot, [2Bot2Go](https://github.com/Strum355/2Bot2Go)
+- [Clinet](https://github.com/JoshuaDoes/clinet-discord) - A bot intended for conversation and fact-based queries
+- [discord-generalized-sound-bot](https://github.com/lon9/discord-generalized-sound-bot) - Generalized sound bot on Discord
