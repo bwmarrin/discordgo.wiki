@@ -7,3 +7,4 @@
 | Bot Name      | Guilds        | Website       | Invite        | Description   |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | dgo           | ~160          | dgobot.com    |               |  DiscordGo Test Bot|
+| PatchBot      |               | https://patchbot.io/ | | Subscribe to game updates and patch notes... delivered right to your Discord server!|
