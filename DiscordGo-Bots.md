@@ -4,8 +4,8 @@
 * If there's a bot listed here that's dead or no longer using DiscordGo, please let us know.
 
 
-| Bot Name      | Approx Servers| Website       | Invite        | Description   |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
-| dgo           | 160          | dgobot.com    |               |  DiscordGo Test Bot|
-| PatchBot      |               | https://patchbot.io/ | | Subscribe to game updates and patch notes... delivered right to your Discord server!|
-| Simple Poll | 100k | https://simplepoll.rho.sh/ | | |
+| Bot Name      | ~Servers| Website/Invite | Description   |
+| ------------- | ------- | -------------- | ------------- |
+| dgo           | 160     | dgobot.com    |               |  DiscordGo Test Bot|
+| PatchBot      |         | https://patchbot.io/ | Subscribe to game updates and patch notes... delivered right to your Discord server!|
+| Simple Poll   | 100k    | https://simplepoll.rho.sh/ | |
