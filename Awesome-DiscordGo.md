@@ -12,6 +12,7 @@ To be on this list your project must
 * Actively maintained or developed.
 * Have fairly decent coding standards (use linting tools)
 
+# The list, in no order at all.
 - [dgwidgets](https://github.com/Necroforger/dgwidgets) Create widgets like paginators using embeds and reactions
 - [dgrouter](https://github.com/Necroforger/dgrouter) Command router for discordgo
 - [Bruxism](https://github.com/iopred/bruxism) - A chat bot framework for YouTube and Discord
