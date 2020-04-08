@@ -7,5 +7,5 @@
 | Bot Name      | Bot Owner      |~Servers| Website/Invite | Description   |
 | ------------- | -------------- | -------| -------------- | ------------- |
 | dgo           | Skippy#0102    | 160    | dgobot.com    |               |  DiscordGo Test Bot|
-| PatchBot      |             |        | https://patchbot.io/ | Subscribe to game updates and patch notes... delivered right to your Discord server!|
-| Simple Poll   |             | 100k   | https://simplepoll.rho.sh/ | |
+| PatchBot      |                | 122k   | https://patchbot.io/ | Subscribe to game updates and patch notes... delivered right to your Discord server!|
+| Simple Poll   |                | 100k   | https://simplepoll.rho.sh/ | |
