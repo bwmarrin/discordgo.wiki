@@ -10,6 +10,6 @@ If you wrote a handy tool, some awesome re-usable code, or other DiscordGo relat
 | Bot Name      | Bot Owner      |~Servers| Website/Invite | Description   |
 | ------------- | -------------- | -------| -------------- | ------------- |
 | dgo           | Skippy#0102    | 160    | dgobot.com     | DiscordGo Library Test Bot |
-| Ephemeral Roles | eulerfoiler#8776 | 300 | https://github.com/ewohltman/ephemeral-roles / https://discordapp.com/api/oauth2/authorize?client_id=392419127626694676&permissions=268435456&scope=bot | A Discord bot for managing ephemeral roles based upon voice channel member presence |
+| Ephemeral Roles | eulerfoiler#8776 | 300 | Website: https://github.com/ewohltman/ephemeral-roles Invite: https://discordapp.com/api/oauth2/authorize?client_id=392419127626694676&permissions=268435456&scope=bot | A Discord bot for managing ephemeral roles based upon voice channel member presence |
 | PatchBot      |                | 122k   | https://patchbot.io/ | Subscribe to game updates and patch notes... delivered right to your Discord server!|
 | Simple Poll   |                | 100k   | https://simplepoll.rho.sh/ | |
