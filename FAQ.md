@@ -228,7 +228,7 @@ If you are using a user account, you will have to fetch the messages through the
 messages, _ := session.ChannelMessages(channelID, 100, "", "", "")
 ```
 
-## User account 
+## Message Caching
 To utilize the message caching feature of the state, you have to set `State.MaxMessageLimit` to a value greater than zero.
 
 `example:`
