@@ -20,6 +20,7 @@ To be on this list your project must
 * Have fairly decent coding standards (use linting tools)
 
 # The list, in no order at all.
+- [dgc](https://github.com/Lukaesebrot/dgc) - An enhanced DiscordGo command router (Argument parsing, Sub commands, Integrated help command etc.)
 - [Ephemeral Roles](https://github.com/ewohltman/ephemeral-roles) - A Discord bot for managing ephemeral roles based upon member voice channel presence
 - [dgwidgets](https://github.com/Necroforger/dgwidgets) Create widgets like paginators using embeds and reactions
 - [dgrouter](https://github.com/Necroforger/dgrouter) Command router for discordgo
