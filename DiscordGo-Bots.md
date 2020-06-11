@@ -15,3 +15,4 @@ If you wrote a handy tool, some awesome re-usable code, or other DiscordGo relat
 | PatchBot      |                | 122k   | https://patchbot.io/ | Subscribe to game updates and patch notes... delivered right to your Discord server!|
 | Septapus      | iopred         | 60k    | [Invite](https://discordapp.com/oauth2/authorize?client_id=157698859869405184&scope=bot) / [Patreon](https://www.patreon.com/iopred) | Septapus is an awesome Discord bot that makes comics and opens wormholes to other chat-dimensions |
 | Simple Poll   |                | 100k   | https://simplepoll.rho.sh/ | |
+| DiscordQuickMeme | [chand1012](https://github.com/chand1012) | 450 | [GitHub](https://github.com/chand1012/Discord-Quick-Meme) / [Invite](https://discordapp.com/oauth2/authorize?client_id=438381344943374346&scope=bot) | Quickly brings Reddit memes to your server!
