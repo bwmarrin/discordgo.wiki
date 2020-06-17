@@ -2,6 +2,7 @@
 <!-- TOC -->
 
 - [Contents](#contents)
+- [Gateway Intents](#gateway-intents)
 - [Sending embeds](#sending-embeds)
     - [Creating an embed](#creating-an-embed)
     - [Simplifying Embeds](#simplifying-embeds)
@@ -22,6 +23,15 @@
     - [Sending opus](#sending-opus)
 
 <!-- /TOC -->
+
+
+# Gateway Intents
+
+As of v0.21.0, DiscordGo supports the [Gateway Intents](https://discord.com/developers/docs/topics/gateway#gateway-intents) feature, which allows bot developers to choose which events to receive from Discord on connection, preventing unnecessary events from taking up network and processing time. This feature *also* makes certain API features require extra authorization, such as receiving events around guild members and their presences. These are called [Privileged Intents](https://discord.com/developers/docs/topics/gateway#privileged-intents).
+
+By default, DiscordGo enables all non-privileged intents. To enable all intents (including privileged intents), you can set your session's `Identify.Intents` field to `discordgo.MakeIntent(discordgo.IntentsAll)` before calling `Open`; note that this requires the extra step of enabling these privileged intents in your application portal; starting **October 7, 2020** this will require an extra verification step through Discord. If this extra verification isn't obtained, your bot will not have access to those privileged intents, and therefore will not have access to the events that they provide.
+
+As of the time of writing this, the intents system is optional. It can be disabled by setting the same `Identify.Intents` field on your session to `nil`. This will lead to the old behavior of all events being sent across the gateway. At some point in the future, intents will become mandatory, at which time disabling the system will (presumably) prevent your bot from connecting. We would suggest integrating the system into your bot as soon as possible to make that transition as smooth as can be.
 
 
 # Sending embeds
