@@ -2,7 +2,6 @@
 <!-- TOC -->
 
 - [Contents](#contents)
-- [HTTP 401 Errors](#http-401-errors)
 - [Sending embeds](#sending-embeds)
     - [Creating an embed](#creating-an-embed)
     - [Simplifying Embeds](#simplifying-embeds)
@@ -23,17 +22,6 @@
     - [Sending opus](#sending-opus)
 
 <!-- /TOC -->
-
-# HTTP 401 Errors
-
-``HTTP 401 Unauthorized, {"code": 0, "message": "401: Unauthorized"}``
-
-You may be getting a 401 error if you forgot to prefix your token with `Bot `. Discord requires that you do so to authenticate with a bot user.
-
-example:
-``` go 
-discordgo.New(`Bot 123456789012345627`)
-```
 
 
 # Sending embeds
