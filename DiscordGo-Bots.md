@@ -16,3 +16,4 @@ If you wrote a handy tool, some awesome re-usable code, or other DiscordGo relat
 | Septapus      | iopred         | 60k    | [Invite](https://discordapp.com/oauth2/authorize?client_id=157698859869405184&scope=bot) / [Patreon](https://www.patreon.com/iopred) | Septapus is an awesome Discord bot that makes comics and opens wormholes to other chat-dimensions |
 | Simple Poll   |                | 100k   | https://simplepoll.rho.sh/ | |
 | DiscordQuickMeme | [chand1012](https://github.com/chand1012) | 450 | [GitHub](https://github.com/chand1012/Discord-Quick-Meme) / [Invite](https://discordapp.com/oauth2/authorize?client_id=438381344943374346&scope=bot) | Quickly brings Reddit memes to your server!
+| Stella | [aditya#0001](https://github.com/adityaxdiwakar) | ~35 | [GitHub](https://github.com/adityaxdiwakar/stella) / [Invite](https://discord.com/oauth2/authorize?client_id=609982066787876864&scope=bot) | Discord Bot for Financial Markets
