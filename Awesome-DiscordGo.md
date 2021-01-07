@@ -32,3 +32,4 @@ To be on this list your project must
 - [2Bot](https://github.com/Strum355/2Bot-Discord-Bot) - A Discord bot with unique ~~meme~~ image storing functionality, with a complementary selfbot, [2Bot2Go](https://github.com/Strum355/2Bot2Go)
 - [Clinet](https://github.com/JoshuaDoes/clinet-discord) - A bot intended for conversation and fact-based queries
 - [discord-generalized-sound-bot](https://github.com/lon9/discord-generalized-sound-bot) - Generalized sound bot on Discord
+- [btc-alert](https://github.com/tsny/btc-alert) - Customizable BTC price movement tracker w/ Discord Bot
