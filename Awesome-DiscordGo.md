@@ -20,6 +20,7 @@ To be on this list your project must
 * Have fairly decent coding standards (use linting tools)
 
 # The list, in no order at all.
+- [shards](https://github.com/servusdei2018/shards) - Configurable, scalable and automatic sharding library for `discordgo`, done right ✔️. Supports zero-downtime shard restarts out of the box, and is concurrency safe by default.
 - [dgc](https://github.com/Lukaesebrot/dgc) - An enhanced DiscordGo command router (Argument parsing, Sub commands, Integrated help command etc.)
 - [Ephemeral Roles](https://github.com/ewohltman/ephemeral-roles) - A Discord bot for managing ephemeral roles based upon member voice channel presence
 - [dgwidgets](https://github.com/Necroforger/dgwidgets) Create widgets like paginators using embeds and reactions
