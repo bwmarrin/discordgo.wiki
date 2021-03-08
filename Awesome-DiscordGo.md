@@ -34,3 +34,4 @@ To be on this list your project must
 - [Clinet](https://github.com/JoshuaDoes/clinet-discord) - A bot intended for conversation and fact-based queries
 - [discord-generalized-sound-bot](https://github.com/lon9/discord-generalized-sound-bot) - Generalized sound bot on Discord
 - [btc-alert](https://github.com/tsny/btc-alert) - Customizable BTC price movement tracker w/ Discord Bot
+- [GoGuardian](https://github.com/Not-Cyrus/GoGuardian) - Anti-Nuke bot to protect your server from malicious users/bots that want to ban all of your members.
