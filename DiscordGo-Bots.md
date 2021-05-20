@@ -17,6 +17,6 @@ If you wrote a handy tool, some awesome re-usable code, or other DiscordGo relat
 | Simple Poll   |                | 100k   | https://simplepoll.rho.sh/ | |
 | DiscordQuickMeme | [chand1012](https://github.com/chand1012) | 450 | [GitHub](https://github.com/chand1012/Discord-Quick-Meme) / [Invite](https://discordapp.com/oauth2/authorize?client_id=438381344943374346&scope=bot) | Quickly brings Reddit memes to your server!
 | BigData Query | [StackNeverFlow#1337](https://github.com/StackNeverFlow) | ~15 | [Invite](https://discordapp.com/api/oauth2/authorize?client_id=735963184053223510&scope=bot&permissions=126032) | A discord bot for anonymously data collection and processing.
-| RedditBot | [haveachin](https://github.com/haveachin) | 10 | [GitHub](https://github.com/haveachin/reddit-bot) / [Invite](https://discord.com/oauth2/authorize?client_id=699350209888518244&scope=bot&permissions=59456) | A discord bot that replaces image/gif, text, and video posts with a rich preview.|
+| RedditBot | [haveachin](https://github.com/haveachin) | 15 | [GitHub](https://github.com/haveachin/reddit-bot) / [Invite](https://discord.com/oauth2/authorize?client_id=699350209888518244&scope=bot&permissions=59456) | A discord bot that replaces image/gif, text, and video posts with a rich preview.|
 | Go-Simp      | Just_Humanz#9803     |300+| [Github](https://github.com/JustHumanz/Go-Simp) / [Invite](https://discord.com/oauth2/authorize?client_id=721964514018590802&permissions=452624&scope=bot) |  A simple VTuber bot to ping you or your roles if any new Fanart and Livestream  |
 
