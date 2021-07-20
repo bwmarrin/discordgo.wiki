@@ -34,3 +34,4 @@ To be on this list your project must
 - [Clinet](https://github.com/JoshuaDoes/clinet-discord) - A bot intended for conversation and fact-based queries
 - [discord-generalized-sound-bot](https://github.com/lon9/discord-generalized-sound-bot) - Generalized sound bot on Discord
 - [btc-alert](https://github.com/tsny/btc-alert) - Customizable BTC price movement tracker w/ Discord Bot
+- [wayback](https://github.com/wabarc/wayback) - A Discord Bot service for snapshot webpage to Internet Archive, archive.today, IPFS and beyond
