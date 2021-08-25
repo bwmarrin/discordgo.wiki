@@ -31,7 +31,7 @@ To be on this list your project must
 - [GoMusicBot](https://github.com/sponges/GoMusicBot) - A simple discord music bot using the DiscordGo library
 - [Matterbridge](https://github.com/42wim/matterbridge) - Bridges chat platforms (including Discord)
 - [2Bot](https://github.com/Strum355/2Bot-Discord-Bot) - A Discord bot with unique ~~meme~~ image storing functionality, with a complementary selfbot, [2Bot2Go](https://github.com/Strum355/2Bot2Go)
-- [Clinet](https://github.com/JoshuaDoes/clinet-discord) - A bot intended for conversation and fact-based queries
+- [Clinet](https://github.com/Clinet/clinet) - A general purpose bot designed for high quality music, quick answers to fact and math queries, and assistance with controlling your guilds
 - [discord-generalized-sound-bot](https://github.com/lon9/discord-generalized-sound-bot) - Generalized sound bot on Discord
 - [btc-alert](https://github.com/tsny/btc-alert) - Customizable BTC price movement tracker w/ Discord Bot
 - [wayback](https://github.com/wabarc/wayback) - A Discord Bot service for snapshot webpage to Internet Archive, archive.today, IPFS and beyond
