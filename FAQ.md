@@ -3,6 +3,15 @@
 
 - [Contents](#contents)
 - [Gateway Intents](#gateway-intents)
+- [Application commands](#application-commands)
+  - [Application commands release notice](#application-commands-release-notice)
+  - [Registering application commands](#registering-application-commands)
+  - [Slash commands](#slash-commands)
+    - [Options](#options)
+    - [Subcommands](#subcommands)
+  - [Context menu commands](#context-menu-commands)
+  - [Handling application commands](#handling-application-commands)
+  - [Responding to interactions](#responding-to-interactions)
 - [Sending embeds](#sending-embeds)
     - [Creating an embed](#creating-an-embed)
     - [Simplifying Embeds](#simplifying-embeds)
@@ -32,6 +41,162 @@ As of v0.21.0, DiscordGo supports the [Gateway Intents](https://discord.com/deve
 By default, DiscordGo enables all non-privileged intents. To enable all intents (including privileged intents), you can set your session's `Identify.Intents` field to `discordgo.MakeIntent(discordgo.IntentsAll)` before calling `Open`; note that this requires the extra step of enabling these privileged intents in your application portal; starting **October 7, 2020** this will require an extra verification step through Discord. If this extra verification isn't obtained, your bot will not have access to those privileged intents, and therefore will not have access to the events that they provide.
 
 As of the time of writing this, the intents system is optional. It can be disabled by setting the same `Identify.Intents` field on your session to `nil`. This will lead to the old behavior of all events being sent across the gateway. At some point in the future, intents will become mandatory, at which time disabling the system will (presumably) prevent your bot from connecting. We would suggest integrating the system into your bot as soon as possible to make that transition as smooth as can be.
+
+# Application commands
+Application commands are commands that an application can register to Discord. They provide users a first-class way of interacting directly with your application that feels deeply integrated into Discord. More about them you can read [here](https://discord.dev/interactions/application-commands).
+
+## Application commands release notice
+
+Quoting Carson (CarsonHoffman - maintainer of this library)
+> To be honest, we’re in a bit of a holding pattern to see if other changes happen. We still get breaking changes on Discord’s end every few weeks.
+
+So, if you want to install/update library correctly - here is the instructions.
+
+First of all you must use `@master` revision of discordgo's package (`github.com/bwmarrin/discordgo@master`).
+
+To add the library to the dependencies you just do `go get github.com/bwmarrin/discordgo@master`. Or if you already have discordgo as a dependency you might want to execute `go list -m github.com/bwmarrin/discordgo@master` and use replace statement in `go.mod`.
+
+Example:
+```gomod
+replace github.com/bwmarrin/discordgo v0.23.2 => <output of go list>
+```
+
+## Registering application commands
+To register an application command you need to call [ApplicationCommandCreate](https://pkg.go.dev/github.com/bwmarrin/discordgo@master#Session.ApplicationCommandCreate) function.
+
+## Slash commands
+Chat application commands (aka slash commands) are the commands user inputs in the chat using `/` prefix.
+
+
+```golang
+command := &discordgo.ApplicationCommand{
+    Name: "command-name",
+    Type: discordgo.ChatApplicationCommand,
+    Description: "Slash commands are amazing",
+}
+```
+
+### Options
+To register a command with options you specify them in the `Options` field.
+
+
+```golang
+command := &discordgo.ApplicationCommand{
+    Name: "command-name",
+    Type: discordgo.ChatApplicationCommand,
+    Description: "Slash commands are amazing",
+    Options: []*discordgo.ApplicationCommandOption {
+        {
+            Name: "rick astley",
+            Type: discordgo.ApplicationCommandOptionString,
+            // Commands might have choices, think of them like of enum values
+            Choices: []*discordgo.ApplicationCommandOptionChoice {
+                {
+                    Name: "never-gonna-give-you-up",
+                    Value: "never gonna run around and desert you",
+                },
+                {
+                    Name: "never-gonna-make-you-cry",
+                    Value: "never gonna tell a lie and hurt you",
+                },
+            },
+        },
+    },
+}
+```
+
+### Subcommands
+To make a subcommand (or subcommand group) you add the option with their name and set the type to `discordgo.ApplicationCommandOptionSubcommand` or `discordgo.ApplicationCommandOptionSubcommandGroup`. Also currently the command must not have any additional options than subcommands and cannot be executed without usage of them.
+
+
+```golang
+command := &discordgo.ApplicationCommand{
+    Name: "command-name",
+    Type: discordgo.ChatApplicationCommand,
+    Description: "This is command description",
+    Options: []*discordgo.ApplicationCommandOption {
+        {
+            Name: "subcommand",
+            Type: discordgo.ApplicationCommandOptionSubcommand,
+            Description: "This is subcommand description",
+        },
+        {
+            Name: "subcommand-group",
+            Type: discordgo.ApplicationCommandOptionSubcommandGroup,
+            Description: "This is subcommand group description",
+            Options: []*discordgo.ApplicationCommandOption {
+                {
+                    Name: "subcommand",
+                    Type: discordgo.ApplicationCommandOptionSubcommand,
+                    Description: "This is subcommand description",
+                },
+            },
+        },
+    },
+}
+```
+
+To process subcommands in the interaction event handler/http endpoint you must look into `options[0]`. For subcommand groups you do that twice, second time with `options` (subcommand) of `options[0]` (subcommand group).
+
+## Context menu commands
+Context menu commands are the commands embedded to right-click context menu. They might be of two types: user and message ones. The user could be performed by right-clicking on a user, the other one on a message.
+
+```golang
+command := discordgo.ApplicationCommand {
+    Name: "User scope command", // Context menu commands might contain spaces and capitalized letters.
+    Type: discordgo.UserApplicationCommand, // Or discordgo.MessageApplicationCommand for message context menu.
+}
+```
+
+## Handling application commands
+To handle application command first of all you must convert the data to application command kind (use `i.ApplicationCommandData()` to convert).
+
+```golang
+func handler(s *discordgo.Session, i *discordgo.InteractionCreate) {
+    if i.Type != discordgo.InteractionApplicationCommand {
+        return
+    }
+
+    data := i.ApplicationCommandData()
+    switch data.Options[0].Name {
+    case "command":
+        // Do something
+    case "subcommand-group":
+        data := data.Options[0]
+        switch data.Options[0].Name {
+        case "subcommand":
+            // Do something
+        }
+    case "subcommand":
+        data := data.Options[0]
+        switch data.Options[0].Name {
+        case "subcommand":
+            // Do something
+        }
+    }
+}
+```
+
+## Responding to interactions
+The interaction handler must respond to an interaction in (approximately) 3 seconds, otherwise the interaction would be marked failed.
+To respond to an interaction you call the [InteractionRespond](https://pkg.go.dev/github.com/bwmarrin/discordgo@master#Session.InteractionRespond) method.
+
+There are multiple interaction response types:
+> Note: if you want to respond to the interaction later, you might use `InteractionResponseDeferred` response types.
+```golang
+const (
+	// InteractionResponsePong is for ACK ping event.
+	InteractionResponsePong InteractionResponseType = 1
+	// InteractionResponseChannelMessageWithSource is for responding with a message, showing the user's input.
+	InteractionResponseChannelMessageWithSource InteractionResponseType = 4
+	// InteractionResponseDeferredChannelMessageWithSource acknowledges that the event was received, and that a follow-up will come later.
+	InteractionResponseDeferredChannelMessageWithSource InteractionResponseType = 5
+	// InteractionResponseDeferredMessageUpdate acknowledges that the message component interaction event was received, and message will be updated later.
+	InteractionResponseDeferredMessageUpdate InteractionResponseType = 6
+	// InteractionResponseUpdateMessage is for updating the message to which message component was attached.
+	InteractionResponseUpdateMessage InteractionResponseType = 7
+)
+```
 
 
 # Sending embeds
