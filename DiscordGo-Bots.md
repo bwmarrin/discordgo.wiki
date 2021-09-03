@@ -21,4 +21,5 @@ If you wrote a handy tool, some awesome re-usable code, or other DiscordGo relat
 | Go-Simp      | Just_Humanz#9803     |300+| [Github](https://github.com/JustHumanz/Go-Simp) / [Invite](https://discord.com/oauth2/authorize?client_id=721964514018590802&permissions=452624&scope=bot) |  A simple VTuber bot to ping you or your roles if any new Fanart and Livestream  |
 | Wayback Archiver Bot | wabarc#6601     | - | [Github](https://github.com/wabarc/wayback) / [Invite](https://discord.com/oauth2/authorize?client_id=863324809206169640&permissions=2147796992&scope=bot%20applications.commands) | A powerful Discord bot to help you archive webpages more easily |
 | YAGPDB.xyz | [BotLabs.gg](https://botlabs.gg/)     | 2M+ | [Website](https://yagpdb.xyz/) / [Github](https://github.com/jonas747/yagpdb/) / [Invite](https://discord.com/oauth2/authorize?client_id=204255083083333633&scope=applications.commands+bot&permissions=2146827775) | Yet Another General Purpose Discord Bot |
+| Garage 61 | [Garage 61](https://garage61.net/)     | 80 | https://garage61.net | Race car telemetry, the bot keeps track of lap records. |
 
