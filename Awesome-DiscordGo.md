@@ -35,3 +35,4 @@ To be on this list your project must
 - [discord-generalized-sound-bot](https://github.com/lon9/discord-generalized-sound-bot) - Generalized sound bot on Discord
 - [btc-alert](https://github.com/tsny/btc-alert) - Customizable BTC price movement tracker w/ Discord Bot
 - [wayback](https://github.com/wabarc/wayback) - A Discord Bot service for snapshot webpage to Internet Archive, archive.today, IPFS and beyond
+- [shinpuru](https://github.com/zekroTJA/shinpuru) - Discord Bot with backups, moderation, karma ranking, a starboard, code execution, a web interface, twitch notifications and more!
