@@ -22,4 +22,4 @@ If you wrote a handy tool, some awesome re-usable code, or other DiscordGo relat
 | Wayback Archiver Bot | wabarc#6601     | - | [Github](https://github.com/wabarc/wayback) / [Invite](https://discord.com/oauth2/authorize?client_id=863324809206169640&permissions=2147796992&scope=bot%20applications.commands) | A powerful Discord bot to help you archive webpages more easily |
 | YAGPDB.xyz | [BotLabs.gg](https://botlabs.gg/)     | 2M+ | [Website](https://yagpdb.xyz/) / [Github](https://github.com/jonas747/yagpdb/) / [Invite](https://discord.com/oauth2/authorize?client_id=204255083083333633&scope=applications.commands+bot&permissions=2146827775) | Yet Another General Purpose Discord Bot |
 | Garage 61 | [Garage 61](https://garage61.net/)     | 80 | https://garage61.net | Race car telemetry, the bot keeps track of lap records. |
-
+| Global Steam | [Jleagle](https://github.com/Jleagle) |100+| [Website](https://globalsteam.online/) / [Invite](https://discordapp.com/oauth2/authorize?client_id=567257603185311745&permissions=0&scope=bot+applications.commands) | Fetches game and player information from Steam |
