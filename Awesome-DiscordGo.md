@@ -26,7 +26,6 @@ To be on this list your project must
 - [dgwidgets](https://github.com/Necroforger/dgwidgets) Create widgets like paginators using embeds and reactions
 - [dgrouter](https://github.com/Necroforger/dgrouter) Command router for discordgo
 - [Bruxism](https://github.com/iopred/bruxism) - A chat bot framework for YouTube and Discord
-- [Discorder](https://github.com/jonas747/discorder) - An interactive command line discord client
 - [Discord Checkers](https://github.com/jmsheff/discord-checkers) - A discord bot that allows you to play checkers against another user natively through discord messages.
 - [GoMusicBot](https://github.com/sponges/GoMusicBot) - A simple discord music bot using the DiscordGo library
 - [Matterbridge](https://github.com/42wim/matterbridge) - Bridges chat platforms (including Discord)
