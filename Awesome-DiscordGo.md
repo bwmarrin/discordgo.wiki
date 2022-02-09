@@ -1,4 +1,4 @@
-*A curated list of high quality projects/packages using DiscordGo*
+*A curated list of high-quality projects/packages using DiscordGo*
 
 This list is for code or programs related to DiscordGo, such as:
 * Go Packages/Modules
@@ -12,7 +12,7 @@ If you're the owner of an awesome DiscordGo based Bot please add it to the [Disc
 If you notice something on this list that's dead or no longer meets the below list, please remove it.
 
 To be on this list your project must
-* Be Discord related.
+* Be Discord-related.
 * Use the DiscordGo package in some way
 * Have a decent README that documents what your project does and how to use it.
 * Compile without errors :)
@@ -20,19 +20,17 @@ To be on this list your project must
 * Have fairly decent coding standards (use linting tools)
 
 # The list, in no order at all.
-- [shards](https://github.com/servusdei2018/shards) - Configurable, scalable and automatic sharding library for `discordgo`, done right ✔️. Supports zero-downtime shard restarts out of the box, and is concurrency safe by default.
-- [dgc](https://github.com/Lukaesebrot/dgc) - An enhanced DiscordGo command router (Argument parsing, Sub commands, Integrated help command etc.)
+- [dgc](https://github.com/Lukaesebrot/dgc) - An enhanced DiscordGo command router (Argument parsing, Subcommands, Integrated help command, etc.)
 - [Ephemeral Roles](https://github.com/ewohltman/ephemeral-roles) - A Discord bot for managing ephemeral roles based upon member voice channel presence
 - [dgwidgets](https://github.com/Necroforger/dgwidgets) Create widgets like paginators using embeds and reactions
 - [dgrouter](https://github.com/Necroforger/dgrouter) Command router for discordgo
-- [Bruxism](https://github.com/iopred/bruxism) - A chat bot framework for YouTube and Discord
+- [Bruxism](https://github.com/iopred/bruxism) - A chatbot framework for YouTube and Discord
 - [Discord Checkers](https://github.com/jmsheff/discord-checkers) - A discord bot that allows you to play checkers against another user natively through discord messages.
 - [GoMusicBot](https://github.com/sponges/GoMusicBot) - A simple discord music bot using the DiscordGo library
 - [Matterbridge](https://github.com/42wim/matterbridge) - Bridges chat platforms (including Discord)
 - [2Bot](https://github.com/Strum355/2Bot-Discord-Bot) - A Discord bot with unique ~~meme~~ image storing functionality, with a complementary selfbot, [2Bot2Go](https://github.com/Strum355/2Bot2Go)
-- [Clinet](https://github.com/Clinet/clinet) - A general purpose bot designed for high quality music, quick answers to fact and math queries, and assistance with controlling your guilds
+- [Clinet](https://github.com/Clinet/clinet) - A general-purpose bot designed for high-quality music, quick answers to fact and math queries, and assistance with controlling your guilds
 - [discord-generalized-sound-bot](https://github.com/lon9/discord-generalized-sound-bot) - Generalized sound bot on Discord
 - [btc-alert](https://github.com/tsny/btc-alert) - Customizable BTC price movement tracker w/ Discord Bot
 - [wayback](https://github.com/wabarc/wayback) - A Discord Bot service for snapshot webpage to Internet Archive, archive.today, IPFS and beyond
-- [shinpuru](https://github.com/zekroTJA/shinpuru) - Discord Bot with backups, moderation, karma ranking, a starboard, code execution, a web interface, twitch notifications and more!
-- [j4rv's discord bot](https://github.com/j4rv/discord-bot) - Discord Bot with multiple commands (Random things and Genshin Impact things)
+- [shinpuru](https://github.com/zekroTJA/shinpuru) - Discord Bot with backups, moderation, karma ranking, starboard, code execution, a web interface, twitch notifications, and more!
