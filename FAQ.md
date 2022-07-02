@@ -106,7 +106,7 @@ command := &discordgo.ApplicationCommand{
 ```
 
 ### Subcommands
-To make a subcommand (or subcommand group) you add the option with their name and set the type to `discordgo.ApplicationCommandOptionSubcommand` or `discordgo.ApplicationCommandOptionSubcommandGroup`. Also currently the command must not have any additional options than subcommands and cannot be executed without usage of them.
+To make a subcommand (or subcommand group) you add the option with their name and set the type to `discordgo.ApplicationCommandOptionSubcommand` or `discordgo.ApplicationCommandOptionSubCommandGroup`. Also currently the command must not have any additional options than subcommands and cannot be executed without usage of them.
 
 
 ```golang
@@ -122,7 +122,7 @@ command := &discordgo.ApplicationCommand{
         },
         {
             Name: "subcommand-group",
-            Type: discordgo.ApplicationCommandOptionSubcommandGroup,
+            Type: discordgo.ApplicationCommandOptionSubCommandGroup,
             Description: "This is subcommand group description",
             Options: []*discordgo.ApplicationCommandOption {
                 {
