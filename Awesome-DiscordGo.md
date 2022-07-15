@@ -33,3 +33,4 @@ To be on this list your project must
 - [btc-alert](https://github.com/tsny/btc-alert) - Customizable BTC price movement tracker w/ Discord Bot
 - [wayback](https://github.com/wabarc/wayback) - A Discord Bot service for snapshot webpage to Internet Archive, archive.today, IPFS and beyond
 - [shinpuru](https://github.com/zekroTJA/shinpuru) - Discord Bot with backups, moderation, karma ranking, starboard, code execution, a web interface, twitch notifications, and more!
+- [Theia](https://github.com/M1K8/Theia) - Message multiplexer that allows bots to send the same message to multiple servers
