@@ -87,7 +87,7 @@ command := &discordgo.ApplicationCommand{
     Description: "Slash commands are amazing",
     Options: []*discordgo.ApplicationCommandOption {
         {
-            Name: "rick astley",
+            Name: "rick-astley",
             Type: discordgo.ApplicationCommandOptionString,
             // Commands might have choices, think of them like of enum values
             Choices: []*discordgo.ApplicationCommandOptionChoice {
