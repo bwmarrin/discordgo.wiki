@@ -88,6 +88,7 @@ command := &discordgo.ApplicationCommand{
     Options: []*discordgo.ApplicationCommandOption {
         {
             Name: "rick-astley",
+            Description: "The singer",
             Type: discordgo.ApplicationCommandOptionString,
             // Commands might have choices, think of them like of enum values
             Choices: []*discordgo.ApplicationCommandOptionChoice {
