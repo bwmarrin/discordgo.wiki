@@ -25,3 +25,4 @@ If you wrote a handy tool, some awesome re-usable code, or other DiscordGo relat
 | Global Steam | [Jleagle](https://github.com/Jleagle) |100+| [Website](https://globalsteam.online/) / [Invite](https://discordapp.com/oauth2/authorize?client_id=567257603185311745&permissions=0&scope=bot+applications.commands) | Fetches game and player information from Steam |
 | PatchCord.io | [stieneee](https://github.com/stieneee) | - | [Website](https://patchcord.io) / [Github](https://github.com/Stieneee/mumble-discord-bridge) | Bridge audio between Discord and Mumble |
 | HolidayBot | [barkloaf](https://github.com/barkloaf) | 1000+ | [GitHub & Invite](https://github.com/barkloaf/HolidayBot) | Spits out real holidays that you may have never heard of before. |
+| sadbot | [_sad#5406](https://github.com/seme4eg) | - | [GitHub](https://github.com/seme4eg/sadbot) | Stream music from host machine, YouTube, SoundCloud and other streaming platforms to your voice channel. |
