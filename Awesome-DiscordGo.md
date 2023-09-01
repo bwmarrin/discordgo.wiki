@@ -36,3 +36,4 @@ To be on this list your project must
 - [Theia](https://github.com/M1K8/Theia) - Message multiplexer that allows bots to send the same message to multiple servers
 - [discordgo-i18n](https://github.com/Kaysoro/discordgo-i18n) - Simple and lightweight i18n package for Discordgo
 - [disgolf](https://github.com/FedorLap2006/disgolf) - A lightweight framework for building bots on DiscordGo.
+- [sd-webui-discord](https://github.com/SpenserCai/sd-webui-discord) - A [stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui)'s discord bot support **user center** and **clustered deployment** and it also supports some extension's functionality.
