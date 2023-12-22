@@ -13,27 +13,28 @@ If you notice something on this list that's dead or no longer meets the below li
 
 To be on this list your project must
 * Be Discord-related.
-* Use the DiscordGo package in some way
+* Use the DiscordGo package in some way.
 * Have a decent README that documents what your project does and how to use it.
 * Compile without errors :)
-* Actively maintained or developed.
-* Have fairly decent coding standards (use linting tools)
+* Be actively maintained or developed.
+* Have fairly decent coding standards (use linting tools).
 
-# The list, in no order at all.
-- [Ephemeral Roles](https://github.com/ewohltman/ephemeral-roles) - A Discord bot for managing ephemeral roles based upon member voice channel presence
-- [dgwidgets](https://github.com/Necroforger/dgwidgets) Create widgets like paginators using embeds and reactions
-- [dgrouter](https://github.com/Necroforger/dgrouter) Command router for discordgo
-- [Bruxism](https://github.com/iopred/bruxism) - A chatbot framework for YouTube and Discord
-- [Discord Checkers](https://github.com/jmsheff/discord-checkers) - A discord bot that allows you to play checkers against another user natively through discord messages.
-- [GoMusicBot](https://github.com/sponges/GoMusicBot) - A simple discord music bot using the DiscordGo library
-- [Matterbridge](https://github.com/42wim/matterbridge) - Bridges chat platforms (including Discord)
+# The list, in alphabetical order:
 - [2Bot](https://github.com/Strum355/2Bot-Discord-Bot) - A Discord bot with unique ~~meme~~ image storing functionality, with a complementary selfbot, [2Bot2Go](https://github.com/Strum355/2Bot2Go)
-- [Clinet](https://github.com/Clinet/clinet) - A general-purpose bot designed for high-quality music, quick answers to fact and math queries, and assistance with controlling your guilds
-- [discord-generalized-sound-bot](https://github.com/lon9/discord-generalized-sound-bot) - Generalized sound bot on Discord
+- [Bruxism](https://github.com/iopred/bruxism) - A chatbot framework for YouTube and Discord
 - [btc-alert](https://github.com/tsny/btc-alert) - Customizable BTC price movement tracker w/ Discord Bot
-- [wayback](https://github.com/wabarc/wayback) - A Discord Bot service for snapshot webpage to Internet Archive, archive.today, IPFS and beyond
-- [shinpuru](https://github.com/zekroTJA/shinpuru) - Discord Bot with backups, moderation, karma ranking, starboard, code execution, a web interface, twitch notifications, and more!
-- [Theia](https://github.com/M1K8/Theia) - Message multiplexer that allows bots to send the same message to multiple servers
+- [Clinet](https://github.com/Clinet/clinet) - A general-purpose bot designed for high-quality music, quick answers to fact and math queries, and assistance with controlling your guilds
+- [dgrouter](https://github.com/Necroforger/dgrouter) Command router for discordgo
+- [dgwidgets](https://github.com/Necroforger/dgwidgets) Create widgets like paginators using embeds and reactions
+- [discord-generalized-sound-bot](https://github.com/lon9/discord-generalized-sound-bot) - Generalized sound bot on Discord
 - [discordgo-i18n](https://github.com/Kaysoro/discordgo-i18n) - Simple and lightweight i18n package for Discordgo
 - [disgolf](https://github.com/FedorLap2006/disgolf) - A lightweight framework for building bots on DiscordGo.
+- [Discord Checkers](https://github.com/jmsheff/discord-checkers) - A discord bot that allows you to play checkers against another user natively through discord messages.
+- [Ephemeral Roles](https://github.com/ewohltman/ephemeral-roles) - A Discord bot for managing ephemeral roles based upon member voice channel presence
+- [GoMusicBot](https://github.com/sponges/GoMusicBot) - A simple discord music bot using the DiscordGo library
+- [Matterbridge](https://github.com/42wim/matterbridge) - Bridges chat platforms (including Discord)
 - [sd-webui-discord](https://github.com/SpenserCai/sd-webui-discord) - A [stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui)'s discord bot support **user center** and **clustered deployment** and it also supports some extension's functionality.
+- [shards](https://github.com/servusdei2018/shards) - Configurable, scalable and automatic sharding library for `discordgo`
+- [shinpuru](https://github.com/zekroTJA/shinpuru) - Discord Bot with backups, moderation, karma ranking, starboard, code execution, a web interface, twitch notifications, and more!
+- [Theia](https://github.com/M1K8/Theia) - Message multiplexer that allows bots to send the same message to multiple servers
+- [wayback](https://github.com/wabarc/wayback) - A Discord Bot service for snapshot webpage to Internet Archive, archive.today, IPFS and beyond
