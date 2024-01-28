@@ -29,7 +29,6 @@ To be on this list your project must
 - [discord-generalized-sound-bot](https://github.com/lon9/discord-generalized-sound-bot) - Generalized sound bot on Discord
 - [discordgo-i18n](https://github.com/Kaysoro/discordgo-i18n) - Simple and lightweight i18n package for Discordgo
 - [disgolf](https://github.com/FedorLap2006/disgolf) - A lightweight framework for building bots on DiscordGo.
-- [Discord Checkers](https://github.com/jmsheff/discord-checkers) - A discord bot that allows you to play checkers against another user natively through discord messages.
 - [Ephemeral Roles](https://github.com/ewohltman/ephemeral-roles) - A Discord bot for managing ephemeral roles based upon member voice channel presence
 - [GoMusicBot](https://github.com/sponges/GoMusicBot) - A simple discord music bot using the DiscordGo library
 - [Matterbridge](https://github.com/42wim/matterbridge) - Bridges chat platforms (including Discord)
