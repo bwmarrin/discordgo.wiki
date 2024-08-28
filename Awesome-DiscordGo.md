@@ -31,6 +31,7 @@ To be on this list your project must
 - [disgolf](https://github.com/FedorLap2006/disgolf) - A lightweight framework for building bots on DiscordGo.
 - [Ephemeral Roles](https://github.com/ewohltman/ephemeral-roles) - A Discord bot for managing ephemeral roles based upon member voice channel presence
 - [GoMusicBot](https://github.com/sponges/GoMusicBot) - A simple discord music bot using the DiscordGo library
+- [Grol discord bot](https://github.com/grol-io/grol-discord-bot#grol-discord-bot) - A programmable bot that can run grol code and play TicTacToe as an example of rich interactions.
 - [Matterbridge](https://github.com/42wim/matterbridge) - Bridges chat platforms (including Discord)
 - [sd-webui-discord](https://github.com/SpenserCai/sd-webui-discord) - A [stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui)'s discord bot support **user center** and **clustered deployment** and it also supports some extension's functionality.
 - [shards](https://github.com/servusdei2018/shards) - Configurable, scalable and automatic sharding library for `discordgo`
