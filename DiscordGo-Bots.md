@@ -1,4 +1,4 @@
-# Discord Bots wrote with DiscordGo library.
+# Discord Bots created using DiscordGo
 
 * If you have a bot that uses this library, you can get it listed here.  
 * This is for bots you run and others can invite to their server.
